@@ -4,9 +4,9 @@ import plotly.express as px
 from services.store import csv
 
 NAVY = "#243B53"
-BLUE = "#6F97C2"
+BLUE = "#91B7DC"
 COLORS = {
-    "Khách hàng giá trị cao": BLUE,
+    "Khách hàng giá trị cao": "#6F97C2",
     "Khách hàng tiềm năng": "#D3AF6A",
     "Khách hàng ít hoạt động": "#C88C9C",
 }
@@ -67,13 +67,13 @@ def chart(fig, height=250, key=None):
         margin=dict(l=8, r=8, b=40, t=10)
         if fig.data and fig.data[0].type == "pie"
         else dict(l=63, r=26, b=46, t=12),
-        font=dict(color=NAVY, size=13),
+        font=dict(color=NAVY, size=15),
         paper_bgcolor="white",
         plot_bgcolor="white",
         legend=dict(orientation="h", y=-0.23),
         hoverlabel=dict(bgcolor="white"),
     )
-    fig.update_xaxes(title=None, showgrid=False, automargin=True)
+    fig.update_xaxes(title=None, showgrid=False, automargin=True, ticklabelstandoff=7)
     fig.update_yaxes(title=None, automargin=True, gridcolor="#E4EAF1", zeroline=False)
     st.plotly_chart(
         fig,

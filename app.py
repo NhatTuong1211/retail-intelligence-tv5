@@ -13,17 +13,17 @@ st.set_page_config(
 )
 st.html(Path(__file__).parent / "components/platform.css")
 routes = [
-    ("overview", "Tổng quan", "grid_view", "1_Tong_quan"),
-    ("segmentation", "Khách hàng", "group", "2_Phan_khuc_khach_hang"),
-    ("recommendation", "Gợi ý sản phẩm", "shopping_cart", "3_Goi_y_san_pham"),
-    ("strategy", "Chiến lược", "track_changes", "4_Chien_luoc_kinh_doanh"),
-    ("evaluation", "Đánh giá hệ thống", "monitoring", "5_Danh_gia_he_thong"),
+    ("Tổng quan", "grid_view", "1_Tong_quan"),
+    ("Khách hàng", "group", "2_Phan_khuc_khach_hang"),
+    ("Gợi ý sản phẩm", "shopping_cart", "3_Goi_y_san_pham"),
+    ("Chiến lược", "track_changes", "4_Chien_luoc_kinh_doanh"),
+    ("Đánh giá hệ thống", "monitoring", "5_Danh_gia_he_thong"),
 ]
 pages = [
     st.Page(
-        f"views/{f}.py", title=t, icon=f":material/{i}:", url_path=url, default=j == 0
+        f"pages/{url}.py", title=t, icon=f":material/{i}:", url_path=url, default=j == 0
     )
-    for j, (f, t, i, url) in enumerate(routes)
+    for j, (t, i, url) in enumerate(routes)
 ]
 active = st.navigation(pages, position="hidden")
 with st.sidebar:
@@ -55,9 +55,9 @@ except (OSError, ValueError, KeyError, pd.errors.ParserError):
     )
 with st.sidebar:
     st.divider()
-    with st.expander("Tra cứu nhanh hồ sơ 360°"):
+    with st.expander("Hồ sơ khách hàng"):
         quick = st.text_input("CustomerID cần xem", key="quick_id")
-        if st.button("Mở hồ sơ 360°"):
+        if st.button("Mở hồ sơ khách hàng"):
             cid = normalize_customer_id(quick)
             if cid:
                 st.session_state.pending_customer = cid

@@ -53,11 +53,8 @@ prio = pd.read_csv(P + "priority_customers.csv", dtype={"CustomerID": str})
 print(len(export_campaign_plan(prio, "Tất cả")))
 ```
 
-## 4. Việc TV5 cần làm khi tích hợp
-1. `main.py` trong gói này đã đăng ký thử Trang 4. TV5 đối chiếu với `main.py` chính của nhóm rồi gộp, tránh ghi đè lẫn nhau. Trang 4 không gọi `st.set_page_config`.
-2. Trang 4 tự đọc dữ liệu từ `data/processed/` và không cần thêm gì vào `src/config.py`.
-3. Nút từ Trang 2 sang Trang 4 (tùy chọn, cần TV2 hoặc TV5 thêm vào Trang 2): gán `st.session_state["selected_customer_id"] = customer_id` rồi `st.switch_page("pages/4_Chien_luoc_kinh_doanh.py")`. Trang 4 cũng nhận `?customer_id=12347` trên đường dẫn.
-4. Thiết kế `tests/test_business_strategy.py` và đưa vào pipeline kiểm thử, dựa trên danh sách ca ở mục 6.
+## 4. Tích hợp
+Trang 2 chuyển mã qua `pending_customer` đến Trang 4. Trang 4 chuyển giỏ đại diện qua `pending_basket` đến Trang 3. Điều hướng được khai báo trong `app.py`. Chạy kiểm thử bằng `python -m pytest -q`.
 
 ## 5. Lưu ý diễn giải
 - Giỏ hàng đại diện là Top-K sản phẩm theo số hóa đơn của phân khúc, không phải hóa đơn thực tế.

@@ -12,17 +12,17 @@ DATA = ROOT / "data/processed"
 @pytest.mark.parametrize(
     "name,count",
     [
-        ("overview", 3),
-        ("segmentation", 4),
-        ("recommendation", 2),
-        ("strategy", 3),
-        ("evaluation", 4),
+        ("1_Tong_quan", 3),
+        ("2_Phan_khuc_khach_hang", 4),
+        ("3_Goi_y_san_pham", 2),
+        ("4_Chien_luoc_kinh_doanh", 3),
+        ("5_Danh_gia_he_thong", 4),
     ],
 )
 def test_platform_routes(name, count):
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
-    if name != "overview":
-        app.switch_page(f"views/{name}.py").run()
+    if name != "1_Tong_quan":
+        app.switch_page(f"pages/{name}.py").run()
     assert not app.exception and not app.error
     assert len(app.tabs) == count
 
