@@ -1,4 +1,6 @@
 [theme]
+baseFontSize = 17
+dataframeHeaderBackgroundColor = "#EAF2FC"
 base = "light"
 primaryColor = "#6F97C2"
 backgroundColor = "#F4F6F9"
@@ -7,11 +9,11 @@ textColor = "#243B53"
 borderColor = "#DFE6EE"
 baseRadius = "0.6rem"
 [theme.sidebar]
-backgroundColor = "#243B53"
-secondaryBackgroundColor = "#324F6C"
-textColor = "#FFFFFF"
+backgroundColor = "#DCEBFA"
+secondaryBackgroundColor = "#F7FBFF"
+textColor = "#243B53"
 primaryColor = "#6F97C2"
-borderColor = "#506982"
+borderColor = "#B4CCE5"
 
 [client]
 toolbarMode = "minimal"
