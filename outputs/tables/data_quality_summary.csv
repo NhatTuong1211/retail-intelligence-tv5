@@ -1,0 +1,4 @@
+﻿Stage,Total_Rows,Total_Columns,Unique_Customers,Unique_Invoices,Unique_Products,Missing_Values,Duplicate_Rows,Invalid_Quantity,Invalid_UnitPrice,Total_Revenue
+Before Cleaning,541909,8,4372,25900,4070,136534,5268,10624,2517,
+After Cleaning - All Valid Transactions,522713,9,4334,19777,3915,131427,0,0,0,10266018.19
+After Cleaning - Transactions With CustomerID,391286,9,4334,18405,3661,0,0,0,0,8743913.64

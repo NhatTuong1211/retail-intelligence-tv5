@@ -1,0 +1,457 @@
+{
+  "algorithm": "FP-Growth",
+  "random_state": 42,
+  "hidden_product_seed_strategy": "Sử dụng random_state=42 làm hạt giống gốc kết hợp hàm băm SHA-256('42:<InvoiceNo>') để chọn 1 sản phẩm bị ẩn cố định cho mỗi hóa đơn, đảm bảo tái lập 100% và bất biến với thứ tự sắp xếp hóa đơn.",
+  "observed_basket_column_name": "ObservedBasket",
+  "top_n": 5,
+  "primary_top_n": 5,
+  "evaluated_n_values": [
+    3,
+    5,
+    10
+  ],
+  "stockcode_case_normalization": {
+    "case_policy": "merge_matching_description",
+    "case_variant_groups_total": 109,
+    "case_variant_groups_merged": 109,
+    "case_variant_groups_kept_separate": 0,
+    "merged_examples": {
+      "15056BL": [
+        "15056BL",
+        "15056bl"
+      ],
+      "15056N": [
+        "15056N",
+        "15056n"
+      ],
+      "15056P": [
+        "15056P",
+        "15056p"
+      ],
+      "15060B": [
+        "15060B",
+        "15060b"
+      ],
+      "18098C": [
+        "18098C",
+        "18098c"
+      ],
+      "35809A": [
+        "35809A",
+        "35809a"
+      ],
+      "46776A": [
+        "46776A",
+        "46776a"
+      ],
+      "46776B": [
+        "46776B",
+        "46776b"
+      ],
+      "46776E": [
+        "46776E",
+        "46776e"
+      ],
+      "46776F": [
+        "46776F",
+        "46776f"
+      ]
+    },
+    "kept_separate_examples": {},
+    "case_policy_rationale": "Áp dụng chính sách 'merge_matching_description': gộp các biến thể chữ hoa/thường về chữ hoa khi chúng có cùng Description chuẩn hóa (hoặc một biến thể thiếu mô tả) để tránh chia đôi Support và tránh tính nhầm Miss; giữ riêng nếu mô tả thực sự khác nhau."
+  },
+  "non_product_code_filtering": {
+    "enabled": true,
+    "exact_codes_filtered": [
+      "ADJUST",
+      "ADJUST2",
+      "AMAZONFEE",
+      "B",
+      "BANK CHARGES",
+      "C2",
+      "CRUK",
+      "D",
+      "DOT",
+      "M",
+      "PADS",
+      "POST",
+      "S"
+    ],
+    "code_prefixes_filtered": [
+      "GIFT_0001_"
+    ],
+    "codes_found_and_removed": [
+      "B",
+      "C2",
+      "PADS",
+      "gift_0001_10",
+      "gift_0001_20",
+      "gift_0001_30",
+      "gift_0001_40",
+      "gift_0001_50"
+    ],
+    "rows_removed_count": 176
+  },
+  "catalog_normalization_rule": "Loại bỏ dòng thiếu StockCode và mã phi hàng hóa; chuẩn hóa biến thể chữ hoa/thường theo chính sách 'merge_matching_description'; chọn Description hợp lệ xuất hiện nhiều nhất (mode) cho mỗi StockCode; DisplayLabel = '{StockCode} - {Description}'.",
+  "design_decisions_and_limitations": {
+    "single_item_baskets_in_train": "Giữ toàn bộ hóa đơn hàng hóa hợp lệ (kể cả hóa đơn 1 sản phẩm) trong Train để phản ánh đúng Support thực tế trên toàn bộ giao dịch; chỉ lọc hóa đơn >= 2 sản phẩm khi đánh giá Hit Rate@N.",
+    "single_consequent_rules_only": "Chỉ giữ luật có đúng 1 sản phẩm ở vế phải (len(consequents) == 1) để Support, Confidence và Lift hiển thị trên giao diện phản ánh chính xác sản phẩm được gợi ý.",
+    "seasonal_limitation": "Tập Train kết thúc vào cuối tháng 09/2011 nên chưa quan sát giai đoạn cao điểm mua sắm cuối năm (tháng 11-12/2011) thuộc tập Test; đây là một hạn chế mùa vụ cần nêu trong RQ3."
+  },
+  "split_boundaries": {
+    "val_start": "2011-10-01",
+    "test_start": "2011-11-01",
+    "split_rationale": "Chọn val_start='2011-10-01' và test_start='2011-11-01' dựa trên phân bố hóa đơn theo tháng: Train (2010-12-01 đến 2011-09-30) gồm 14,201 hóa đơn (71.82%, trong đó 13,090 hóa đơn >= 2 sản phẩm) để học tập luật; Validation (2011-10-02 đến 2011-10-31) gồm 2,005 hóa đơn (10.14%, 1,858 hóa đơn >= 2 sản phẩm) để chọn ngưỡng tham số; Test (2011-11-01 đến 2011-12-09) gồm 3,567 hóa đơn (18.04%, 3,325 hóa đơn >= 2 sản phẩm) để đánh giá độc lập. Lưu ý hạn chế mùa vụ: Train chỉ bao phủ đến hết tháng 09/2011 nên chưa quan sát trực tiếp đợt cao điểm mua sắm cuối năm (tháng 11-12/2011) nằm trong tập Test.",
+    "no_invoice_overlap": true,
+    "strict_temporal_order": true
+  },
+  "splits": {
+    "train": {
+      "start_date": "2010-12-01 08:26:00",
+      "end_date": "2011-09-30 17:22:00",
+      "total_invoices": 14201,
+      "eligible_invoices_ge2": 13090
+    },
+    "validation": {
+      "start_date": "2011-10-02 10:32:00",
+      "end_date": "2011-10-31 17:13:00",
+      "total_invoices": 2005,
+      "eligible_invoices_ge2": 1858
+    },
+    "test": {
+      "start_date": "2011-11-01 08:16:00",
+      "end_date": "2011-12-09 12:50:00",
+      "total_invoices": 3567,
+      "eligible_invoices_ge2": 3325
+    }
+  },
+  "selected_hyperparameters": {
+    "min_support": 0.004,
+    "min_confidence": 0.2,
+    "min_lift": 1.5,
+    "max_len": 3,
+    "ranking_strategy": "composite",
+    "single_consequent_only": true,
+    "selection_criterion": "Maximize Validation Hit Rate@N -> tie-break by Validation Coverage -> fewer rules",
+    "selection_rationale": "Chọn cấu hình trực tiếp từ bảng đối chiếu Validation theo tiêu chí: (1) tối đa hóa Hit Rate@N trên Validation, (2) ưu tiên Coverage cao hơn khi hòa, (3) ưu tiên tập luật gọn hơn. Cấu hình được chọn đạt min_support=0.004, min_confidence=0.2, min_lift=1.5, max_len=3 với Validation Hit Rate=0.1615 (16.15%), Coverage=0.9505 (95.05%), số luật=41,991."
+  },
+  "validation_tuning_history": [
+    {
+      "min_support": 0.004,
+      "min_confidence": 0.15,
+      "min_lift": 1.2,
+      "max_len": 3,
+      "num_itemsets": 26501,
+      "num_rules": 48323,
+      "val_M": 1858,
+      "val_hit_rate": 0.161464,
+      "val_baseline_hit_rate": 0.026911,
+      "val_coverage": 0.950484,
+      "avg_model_recs": 4.69
+    },
+    {
+      "min_support": 0.004,
+      "min_confidence": 0.2,
+      "min_lift": 1.5,
+      "max_len": 3,
+      "num_itemsets": 26501,
+      "num_rules": 41991,
+      "val_M": 1858,
+      "val_hit_rate": 0.161464,
+      "val_baseline_hit_rate": 0.026911,
+      "val_coverage": 0.950484,
+      "avg_model_recs": 4.67
+    },
+    {
+      "min_support": 0.004,
+      "min_confidence": 0.25,
+      "min_lift": 1.5,
+      "max_len": 3,
+      "num_itemsets": 26501,
+      "num_rules": 36668,
+      "val_M": 1858,
+      "val_hit_rate": 0.160388,
+      "val_baseline_hit_rate": 0.026911,
+      "val_coverage": 0.944026,
+      "avg_model_recs": 4.57
+    },
+    {
+      "min_support": 0.005,
+      "min_confidence": 0.15,
+      "min_lift": 1.5,
+      "max_len": 2,
+      "num_itemsets": 8262,
+      "num_rules": 8022,
+      "val_M": 1858,
+      "val_hit_rate": 0.153929,
+      "val_baseline_hit_rate": 0.026911,
+      "val_coverage": 0.940258,
+      "avg_model_recs": 4.61
+    },
+    {
+      "min_support": 0.005,
+      "min_confidence": 0.15,
+      "min_lift": 1.5,
+      "max_len": 3,
+      "num_itemsets": 12704,
+      "num_rules": 21208,
+      "val_M": 1858,
+      "val_hit_rate": 0.153929,
+      "val_baseline_hit_rate": 0.026911,
+      "val_coverage": 0.940258,
+      "avg_model_recs": 4.61
+    },
+    {
+      "min_support": 0.005,
+      "min_confidence": 0.2,
+      "min_lift": 1.2,
+      "max_len": 3,
+      "num_itemsets": 12704,
+      "num_rules": 18211,
+      "val_M": 1858,
+      "val_hit_rate": 0.153929,
+      "val_baseline_hit_rate": 0.026911,
+      "val_coverage": 0.940258,
+      "avg_model_recs": 4.58
+    },
+    {
+      "min_support": 0.005,
+      "min_confidence": 0.2,
+      "min_lift": 1.5,
+      "max_len": 3,
+      "num_itemsets": 12704,
+      "num_rules": 18211,
+      "val_M": 1858,
+      "val_hit_rate": 0.153929,
+      "val_baseline_hit_rate": 0.026911,
+      "val_coverage": 0.940258,
+      "avg_model_recs": 4.58
+    },
+    {
+      "min_support": 0.005,
+      "min_confidence": 0.2,
+      "min_lift": 2.0,
+      "max_len": 3,
+      "num_itemsets": 12704,
+      "num_rules": 18005,
+      "val_M": 1858,
+      "val_hit_rate": 0.153929,
+      "val_baseline_hit_rate": 0.026911,
+      "val_coverage": 0.939182,
+      "avg_model_recs": 4.57
+    },
+    {
+      "min_support": 0.006,
+      "min_confidence": 0.2,
+      "min_lift": 1.5,
+      "max_len": 3,
+      "num_itemsets": 7694,
+      "num_rules": 10330,
+      "val_M": 1858,
+      "val_hit_rate": 0.149623,
+      "val_baseline_hit_rate": 0.026911,
+      "val_coverage": 0.923574,
+      "avg_model_recs": 4.45
+    },
+    {
+      "min_support": 0.006,
+      "min_confidence": 0.25,
+      "min_lift": 1.5,
+      "max_len": 3,
+      "num_itemsets": 7694,
+      "num_rules": 8731,
+      "val_M": 1858,
+      "val_hit_rate": 0.148547,
+      "val_baseline_hit_rate": 0.026911,
+      "val_coverage": 0.920883,
+      "avg_model_recs": 4.31
+    },
+    {
+      "min_support": 0.008,
+      "min_confidence": 0.2,
+      "min_lift": 1.5,
+      "max_len": 3,
+      "num_itemsets": 3612,
+      "num_rules": 4469,
+      "val_M": 1858,
+      "val_hit_rate": 0.131862,
+      "val_baseline_hit_rate": 0.026911,
+      "val_coverage": 0.885361,
+      "avg_model_recs": 4.16
+    },
+    {
+      "min_support": 0.008,
+      "min_confidence": 0.25,
+      "min_lift": 1.5,
+      "max_len": 3,
+      "num_itemsets": 3612,
+      "num_rules": 3790,
+      "val_M": 1858,
+      "val_hit_rate": 0.129709,
+      "val_baseline_hit_rate": 0.026911,
+      "val_coverage": 0.879978,
+      "avg_model_recs": 3.98
+    },
+    {
+      "min_support": 0.01,
+      "min_confidence": 0.3,
+      "min_lift": 1.5,
+      "max_len": 3,
+      "num_itemsets": 2024,
+      "num_rules": 1664,
+      "val_M": 1858,
+      "val_hit_rate": 0.116792,
+      "val_baseline_hit_rate": 0.026911,
+      "val_coverage": 0.834769,
+      "avg_model_recs": 3.34
+    }
+  ],
+  "validation_ranking_strategy_history": [
+    {
+      "eligible_invoices": 1858,
+      "model_hits": 309,
+      "baseline_hits": 50,
+      "model_hit_rate": 0.166308,
+      "baseline_hit_rate": 0.026911,
+      "coverage_rate": 0.950484,
+      "avg_model_recs": 4.67,
+      "avg_baseline_recs": 5.0,
+      "ranking_strategy": "composite",
+      "N": 5
+    },
+    {
+      "eligible_invoices": 1858,
+      "model_hits": 300,
+      "baseline_hits": 50,
+      "model_hit_rate": 0.161464,
+      "baseline_hit_rate": 0.026911,
+      "coverage_rate": 0.950484,
+      "avg_model_recs": 4.67,
+      "avg_baseline_recs": 5.0,
+      "ranking_strategy": "confidence_lift",
+      "N": 5
+    },
+    {
+      "eligible_invoices": 1858,
+      "model_hits": 252,
+      "baseline_hits": 50,
+      "model_hit_rate": 0.13563,
+      "baseline_hit_rate": 0.026911,
+      "coverage_rate": 0.950484,
+      "avg_model_recs": 4.67,
+      "avg_baseline_recs": 5.0,
+      "ranking_strategy": "lift_confidence",
+      "N": 5
+    }
+  ],
+  "evaluation_metrics": {
+    "validation": {
+      "eligible_invoices": 1858,
+      "model_hits": 309,
+      "baseline_hits": 50,
+      "model_hit_rate": 0.166308,
+      "baseline_hit_rate": 0.026911,
+      "coverage_rate": 0.950484,
+      "avg_model_recs": 4.67,
+      "avg_baseline_recs": 5.0,
+      "ranking_strategy": "composite",
+      "N": 5
+    },
+    "test": {
+      "eligible_invoices": 3325,
+      "model_hits": 488,
+      "baseline_hits": 70,
+      "model_hit_rate": 0.146767,
+      "baseline_hit_rate": 0.021053,
+      "coverage_rate": 0.951579,
+      "avg_model_recs": 4.67,
+      "avg_baseline_recs": 5.0,
+      "ranking_strategy": "composite",
+      "N": 5
+    }
+  },
+  "multi_n_evaluation": {
+    "validation": [
+      {
+        "eligible_invoices": 1858,
+        "model_hits": 232,
+        "baseline_hits": 34,
+        "model_hit_rate": 0.124865,
+        "baseline_hit_rate": 0.018299,
+        "coverage_rate": 0.950484,
+        "avg_model_recs": 2.83,
+        "avg_baseline_recs": 3.0,
+        "ranking_strategy": "composite",
+        "N": 3
+      },
+      {
+        "eligible_invoices": 1858,
+        "model_hits": 309,
+        "baseline_hits": 50,
+        "model_hit_rate": 0.166308,
+        "baseline_hit_rate": 0.026911,
+        "coverage_rate": 0.950484,
+        "avg_model_recs": 4.67,
+        "avg_baseline_recs": 5.0,
+        "ranking_strategy": "composite",
+        "N": 5
+      },
+      {
+        "eligible_invoices": 1858,
+        "model_hits": 419,
+        "baseline_hits": 76,
+        "model_hit_rate": 0.225511,
+        "baseline_hit_rate": 0.040904,
+        "coverage_rate": 0.950484,
+        "avg_model_recs": 9.14,
+        "avg_baseline_recs": 10.0,
+        "ranking_strategy": "composite",
+        "N": 10
+      }
+    ],
+    "test": [
+      {
+        "eligible_invoices": 3325,
+        "model_hits": 396,
+        "baseline_hits": 51,
+        "model_hit_rate": 0.119098,
+        "baseline_hit_rate": 0.015338,
+        "coverage_rate": 0.951579,
+        "avg_model_recs": 2.83,
+        "avg_baseline_recs": 3.0,
+        "ranking_strategy": "composite",
+        "N": 3
+      },
+      {
+        "eligible_invoices": 3325,
+        "model_hits": 488,
+        "baseline_hits": 70,
+        "model_hit_rate": 0.146767,
+        "baseline_hit_rate": 0.021053,
+        "coverage_rate": 0.951579,
+        "avg_model_recs": 4.67,
+        "avg_baseline_recs": 5.0,
+        "ranking_strategy": "composite",
+        "N": 5
+      },
+      {
+        "eligible_invoices": 3325,
+        "model_hits": 665,
+        "baseline_hits": 107,
+        "model_hit_rate": 0.2,
+        "baseline_hit_rate": 0.03218,
+        "coverage_rate": 0.951579,
+        "avg_model_recs": 9.12,
+        "avg_baseline_recs": 10.0,
+        "ranking_strategy": "composite",
+        "N": 10
+      }
+    ]
+  },
+  "artifact_counts": {
+    "product_catalog": 3798,
+    "frequent_itemsets": 26501,
+    "association_rules": 41991,
+    "popular_items": 3637
+  }
+}

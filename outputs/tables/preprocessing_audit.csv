@@ -1,0 +1,7 @@
+﻿Processing_Step,Rows_Before,Rows_After,Rows_Removed
+Loại bỏ dòng trùng,541909,536641,5268
+Loại bỏ hóa đơn hủy,536641,527390,9251
+Loại bỏ thiếu InvoiceNo/StockCode,527390,527390,0
+Loại bỏ mã phí và điều chỉnh nội bộ,527390,525212,2178
+Loại Quantity/UnitPrice không hợp lệ,525212,522713,2499
+Loại InvoiceDate không hợp lệ,522713,522713,0

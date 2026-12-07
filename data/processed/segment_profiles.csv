@@ -1,0 +1,4 @@
+﻿ClusterID,SegmentName,CustomerCount,Recency_Mean,Recency_Median,Frequency_Mean,Frequency_Median,Monetary_Mean,Monetary_Median,TotalRevenue,CustomerPct,RevenuePct,AvgOrderValue
+0,Khách hàng giá trị cao,750,17.51,10.0,13.46,10.0,7913.45,3639.99,5935085.44,17.31,67.88,587.75
+1,Khách hàng ít hoạt động,1874,168.37,160.0,1.35,1.0,359.14,293.78,673019.01,43.24,7.7,265.7
+2,Khách hàng tiềm năng,1710,44.08,30.0,3.38,3.0,1249.01,964.79,2135809.19,39.46,24.43,369.9

@@ -1,0 +1,5 @@
+﻿CandidateMethod,RecencyThresholdDays,MonetaryQ75Threshold,TopK_RepresentativeBasket,GroupA_Active_Count,GroupB_Reactivate_Count,GroupB_PctInHighValue,GroupB_Revenue,GroupB_RevenuePctTotal,IsSelected,SelectionRationale
+Phương án 1 - P50 gộp hóa đơn,16,1631.62,5,499,585,53.97,2429280.82,27.78,False,Ngưỡng tham chiếu để đối chiếu độ nhạy số lượng và tỷ trọng doanh thu của Nhóm B.
+Phương án 1 - P75 gộp hóa đơn,38,1631.62,5,777,307,28.32,1160488.63,13.27,False,Ngưỡng tham chiếu để đối chiếu độ nhạy số lượng và tỷ trọng doanh thu của Nhóm B.
+Phương án 2 - P50 trung vị từng khách,37,1631.62,5,769,315,29.06,1193939.14,13.65,False,Ngưỡng tham chiếu để đối chiếu độ nhạy số lượng và tỷ trọng doanh thu của Nhóm B.
+Phương án 2 - P75 trung vị từng khách,57,1631.62,5,870,214,19.74,790428.56,9.04,True,"Được chọn làm ngưỡng chính (57 ngày): tính trên chu kỳ mua sắm thực tế của từng khách (đã gộp các hóa đơn phát sinh trong cùng ngày để tránh thiên lệch bởi khách đặt nhiều đơn/ngày), giúp khoanh vùng chính xác 214 khách hàng giá trị cao (9.04% tổng doanh thu) cần ưu tiên chăm sóc lại."
